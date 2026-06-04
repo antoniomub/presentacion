@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Presentación — Template</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap"
+        rel="stylesheet" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --navy: #0e2b4c;
+            --navy-mid: #122e52;
+            --navy-light: #1a3d65;
+            --blue-acc: #40b9c4;
+            --blue-dim: rgba(64, 185, 196, 0.15);
+            --luksic-yellow: #fab80e;
+            --luksic-red: #e52942;
+            --white: #ffffff;
+            --white-80: rgba(255, 255, 255, 0.80);
+            --white-45: rgba(255, 255, 255, 0.45);
+            --white-15: rgba(255, 255, 255, 0.10);
+            --rule: rgba(255, 255, 255, 0.14);
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            background: var(--navy);
+            overflow: hidden;
+            font-family: 'DM Sans', sans-serif;
+            color: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ══ DECK ══ */
+        #deck {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            background: var(--navy);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 5vw 8vw;
+            opacity: 0;
+            transform: translateX(60px);
+            transition: opacity 0.55s cubic-bezier(.4, 0, .2, 1), transform 0.55s cubic-bezier(.4, 0, .2, 1);
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(74, 144, 217, 0.06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+            z-index: 2;
+        }
+
+        .slide.exit {
+            opacity: 0;
+            transform: translateX(-60px);
+            z-index: 1;
+        }
+
+        /* ══ COMPONENTES COMPARTIDOS ══ */
+        .label {
+            font-size: clamp(0.6rem, 0.9vw, 0.72rem);
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--blue-acc);
+            margin-bottom: clamp(1rem, 2vh, 1.6rem);
+        }
+
+        .divider {
+            width: 2.4rem;
+            height: 2px;
+            background: var(--blue-acc);
+            margin-bottom: clamp(1rem, 2.2vh, 1.8rem);
+            opacity: 0.8;
+        }
+
+        .section-h {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.6rem, 6vw, 5rem);
+            font-weight: 400;
+            line-height: 1.08;
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-h em {
+            font-style: italic;
+            color: var(--blue-acc);
+        }
+
+        .body-text {
+            font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+            line-height: 1.9;
+            color: var(--white-80);
+            max-width: 68%;
+        }
+
+        .body-text strong {
+            color: var(--white);
+            font-weight: 600;
+        }
+
+        .body-text em {
+            color: var(--blue-acc);
+            font-style: italic;
+        }
+
+        /* ══ CITA ══ */
+        .cita {
+            border-left: 2px solid var(--blue-acc);
+            padding: 0.8rem 1.2rem;
+            background: var(--blue-dim);
+            font-style: italic;
+            font-size: clamp(1.1rem, 2vw, 1.45rem);
+            line-height: 1.82;
+            color: var(--white-80);
+            max-width: 70%;
+            margin: 0.75rem 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .cita .ref {
+            display: block;
+            margin-top: 0.45rem;
+            font-style: normal;
+            font-size: 1em;
+            color: var(--blue-acc);
+            font-family: 'DM Sans', sans-serif;
+            letter-spacing: 0.06em;
+        }
+
+        /* ══ GLIDE DOTS ══ */
+        .glide {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 0.8rem 0;
+        }
+
+        .glide span {
+            display: inline-block;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--blue-acc);
+            opacity: 0.2;
+            animation: glidePulse 1.6s ease-in-out infinite;
+        }
+
+        .glide span:nth-child(2) {
+            animation-delay: 0.27s;
+        }
+
+        .glide span:nth-child(3) {
+            animation-delay: 0.54s;
+        }
+
+        @keyframes glidePulse {
+
+            0%,
+            100% {
+                opacity: 0.18;
+                transform: translateY(0);
+            }
+
+            50% {
+                opacity: 1;
+                transform: translateY(-5px);
+            }
+        }
+
+        /* ══ IMG GRID ══ */
+        .img-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            max-width: 70%;
+            margin-top: 0.5rem;
+        }
+
+        .img-grid img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+            border-radius: 3px;
+            filter: brightness(0.9) saturate(0.85);
+        }
+
+        .img-placeholder {
+            width: 100%;
+            height: 240px;
+            background: var(--navy-light);
+            border: 1px dashed var(--rule);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white-45);
+            font-size: 0.82rem;
+            letter-spacing: 0.12em;
+        }
+
+        /* ══ TWO COLUMN ══ */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3vw;
+            max-width: 90%;
+            margin-top: 0.6rem;
+        }
+
+        .col-item {
+            padding: 1.4rem 1.6rem;
+            background: var(--white-15);
+            border: 1px solid var(--rule);
+            border-radius: 4px;
+        }
+
+        .col-item h4 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(1.3rem, 2.2vw, 1.8rem);
+            color: var(--white);
+            margin-bottom: 0.6rem;
+        }
+
+        .col-item p {
+            font-size: clamp(1rem, 1.7vw, 1.35rem);
+            color: var(--white-80);
+            line-height: 1.82;
+        }
+
+        /* ══ PORTADA ══ */
+        .cover-kicker {
+            font-size: clamp(0.6rem, 0.9vw, 0.72rem);
+            font-weight: 500;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: var(--blue-acc);
+            margin-bottom: clamp(1rem, 2.2vh, 1.6rem);
+        }
+
+        .cover-title {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 400;
+            line-height: 1.04;
+            color: var(--white);
+            margin-bottom: 0.55rem;
+            max-width: 62%;
+        }
+
+        .cover-title .acc {
+            color: var(--blue-acc);
+        }
+
+        .cover-subtitle {
+            font-size: clamp(1rem, 1.65vw, 1.2rem);
+            color: var(--white-80);
+            font-style: italic;
+            margin-bottom: clamp(1.2rem, 2.4vh, 2rem);
+        }
+
+        .cover-author {
+            font-size: clamp(0.62rem, 0.95vw, 0.76rem);
+            font-weight: 400;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--white-45);
+        }
+
+        /* ══ CIERRE ══ */
+        .closing-accent {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(4rem, 10vw, 8.5rem);
+            font-weight: 400;
+            color: var(--white-15);
+            line-height: 1;
+            position: absolute;
+            bottom: 6vh;
+            right: 8vw;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* ══ BARRA DECORATIVA ESQUINA ══ */
+        .corner-mark {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 3px;
+            height: 30vh;
+            background: linear-gradient(to bottom, var(--blue-acc), transparent);
+            opacity: 0.5;
+        }
+
+        .corner-mark-h {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 30vw;
+            height: 3px;
+            background: linear-gradient(to left, var(--blue-acc), transparent);
+            opacity: 0.5;
+        }
+
+        /* ══ NÚMERO DE SLIDE ══ */
+        #slide-counter {
+            position: fixed;
+            bottom: 1.5rem;
+            left: 2rem;
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            color: var(--white-45);
+            z-index: 300;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* ══ PROGRESO ══ */
+        #progress-line {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: var(--blue-acc);
+            transition: width 0.5s cubic-bezier(.4, 0, .2, 1);
+            z-index: 200;
+            opacity: 0.7;
+        }
+
+        /* ══ FULLSCREEN ══ */
+        #fs-btn {
+            position: fixed;
+            bottom: 1.4rem;
+            right: 1.6rem;
+            z-index: 300;
+            background: var(--white-15);
+            border: 1px solid var(--rule);
+            border-radius: 50%;
+            width: 2.4rem;
+            height: 2.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(6px);
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        #fs-btn:hover {
+            background: rgba(74, 144, 217, 0.2);
+            border-color: var(--blue-acc);
+        }
+
+        #fs-btn svg {
+            width: 1rem;
+            height: 1rem;
+            fill: none;
+            stroke: var(--white-45);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        #fs-btn:hover svg {
+            stroke: var(--blue-acc);
+        }
+
+        /* ══ NAVEGACIÓN FLECHAS ══ */
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 300;
+            background: var(--white-15);
+            border: 1px solid var(--rule);
+            border-radius: 50%;
+            width: 2.2rem;
+            height: 2.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s, border-color 0.2s;
+            backdrop-filter: blur(4px);
+        }
+
+        .nav-arrow:hover {
+            background: rgba(74, 144, 217, 0.2);
+            border-color: var(--blue-acc);
+        }
+
+        .nav-arrow svg {
+            width: 0.9rem;
+            height: 0.9rem;
+            fill: none;
+            stroke: var(--white-45);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-arrow:hover svg {
+            stroke: var(--blue-acc);
+        }
+
+        #nav-prev {
+            left: 1.2rem;
+        }
+
+        #nav-next {
+            right: 4.5rem;
+        }
+
+        .glide-text span {
+            display: inline;
+            animation: glidePulse 1.6s ease-in-out infinite;
+        }
+
+        .glide-text span:nth-child(2) {
+            animation-delay: 0.27s;
+        }
+
+        .glide-text span:nth-child(3) {
+            animation-delay: 0.54s;
+        }
+
+        /* ══ LOGO LUKSIC ══ */
+        #luksic-logo-wrap {
+            position: absolute;
+            bottom: 2.2rem;
+            right: 2.4rem;
+            z-index: 20;
+        }
+
+        #luksic-logo-wrap img {
+            height: 44px;
+            width: auto;
+            opacity: 0.92;
+            filter: drop-shadow(0 2px 8px rgba(0,0,0,0.3));
+            transition: opacity 0.2s;
+        }
+
+        #luksic-logo-wrap img:hover {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="progress-line"></div>
+    <span id="slide-counter">01 / 07</span>
+
+    <div id="deck">
+
+        <!-- ① PORTADA ——————————————————————————————————————— -->
+        <div class="slide active" data-index="0">
+            <div class="corner-mark"></div>
+            <div class="corner-mark-h"></div>
+
+            <!-- LOGO FUNDACIÓN LUKSIC -->
+            <div id="luksic-logo-wrap">
+                <img src="luksic.png" alt="Fundación Luksic" id="luksic-logo-img" style="display:block;" />
+            </div>
+
+            <div class="cover-kicker">SOL190 — Evaluación de proyectos sociales</div>
+            <div class="cover-title">
+                Programa<br>de <span class="acc">Parentalidad Positiva</span>
+            </div>
+            <div class="cover-subtitle">Fundación Luksic</div>
+            <div class="divider"></div>
+            <div class="cover-author">Tomás Antonio Leva · Cristóbal Antonio Moreno · Juan Carlos Valdivia</div>
+        </div>
+
+        <!-- ② SECCIÓN CON TEXTO —————————————————————————————— -->
+        <div class="slide" data-index="1">
+            <div class="corner-mark"></div>
+            <div class="label">Descripción del programa</div>
+            <div class="section-h">Programa de<br><em>Parentalidad Positiva</em></div>
+            <div class="divider"></div>
+            <div class="body-text">
+                Población objetivo: <strong>Madres, padres y cuidadores</strong> principales de niños, niñas y
+                adolescentes (NNA) de entre <strong>0 y 14 años</strong>, vinculados prioritariamente a las Escuelas
+                Deportivas de la fundación.<br><br>
+                Talleres, jornadas de formación y charlas guiadas por <i>especialistas</i><br><br>
+                Sustituye los modelos de crianza autoritarios, basados en el castigo o la obediencia estricta, por
+                prácticas fundamentadas en el <i>refuerzo positivo</i>, la comunicación asertiva, la gestión respetuosa
+                de las emociones y el establecimiento de límites claros desde el <i>afecto</i>.</div>
+        </div>
+
+        <!-- ③ CITAS ————————————————————————————————————————— -->
+        <div class="slide" data-index="2">
+            <div class="corner-mark"></div>
+            <div class="label">Outcome Y Cofounders</div>
+            <div class="section-h">Variables de la evaluación</div>
+            <div class="divider"></div>
+            <div class="body-text">Variables de Interés</div>
+            <div class="glide"><span></span><span></span><span></span></div>
+            <div class="cita">
+                «Índice de Prácticas de Crianza Disfuncional»
+                <span class="ref">Parenting Scale · (t<sub>0</sub> - t<sub>1</sub>)</span>
+            </div>
+            <div class="body-text">Variables Cofounders</div>
+            <div class="glide"><span></span><span></span><span></span></div>
+            <div class="cita">
+                «NSE - Tramo de Vulnerabilidad»
+                <span class="ref">Registro Social de Hogares · t<sub>0</sub></span>
+                «Estructura Familiar y Presencia de Redes de Apoyo»
+                <span class="ref">Módulo de composición familiar RSH · t<sub>0</sub></span>
+                «Edad y Género del cuidador»
+                <span class="ref">Registro Civil · t<sub>0</sub></span>
+                «Nivel Educativo del Cuidador»
+                <span class="ref">MINEDUC · t<sub>0</sub></span>
+                «Motivación Inicial por una Crianza Respetuosa»
+                <span class="ref">Índice de Asistencia · t<sub>n-1</sub></span>
+            </div>
+        </div>
+
+        <!-- ④ MÉTODO ——————————————————————————————————————————— -->
+        <div class="slide" data-index="3">
+            <div class="corner-mark"></div>
+            <div class="label">Dif en Dif</div>
+            <div class="section-h">Método de<br><em>Evaluación</em></div>
+            <div class="divider"></div>
+            <div class="body-text">
+                <strong>Selección del método:</strong><br>
+                <span class="glide-text"><span> Diseño experimental puro (RCT)<br> Diferencia Simple (Con y Sin)<br>
+                Antes y Después<br><br></span></span>
+                <em>→ Diferencia en Diferencia</em><br><br>
+                Grupo de Tratamiento: Apoderados de las Escuelas Deportivas<br>
+                Contrafactual: Apoderados de Escuelas Deportivas (t<sub>0</sub>)<br><br>
+                <strong>Y = α + β<sub>1</sub>(Post) + β<sub>2</sub>(Programa) + β<sub>3</sub>(Post &times; Programa) + β<sub>k</sub>X<sub>k</sub> + µ</strong>
+            </div>
+        </div>
+
+        <!-- ⑤ LIMITACIONES ——————————————————————————————————— -->
+        <div class="slide" data-index="4">
+            <div class="corner-mark"></div>
+            <div class="label">Pros y Contras</div>
+            <div class="section-h">Limitaciones del diseño</div>
+            <div class="divider"></div>
+            <div class="body-text">
+                <strong>Ventajas</strong><br>
+                Control de sesgos observables y del tiempo<br>
+                Factibilidad institucional<br><br>
+                <strong>Desventajas y riesgos</strong><br>
+                Dependencia estricta de Tendencias Paralelas<br>
+                El problema de los No Observables dinámicos<br>
+                Falta de datos históricos previos
+            </div>
+        </div>
+    <!-- ⑦ CIERRE ————————————————————————————————————————— -->
+    <div class="slide" data-index="6" style="flex-direction: row; align-items: center; gap: 4vw; padding-right: 3vw;">
+        <div style="flex: 1; display: flex; flex-direction: column; justify-content: center;">
+            <div class="corner-mark"></div>
+            <div class="corner-mark-h"></div>
+            <div class="label">Fin de la presentación</div>
+            <div class="cover-title" style="max-width:90%;">
+                ¡Muchas<br><span class="acc">Gracias!</span>
+            </div>
+            <div class="divider"></div>
+        </div>
+        <img src="adios.gif" style="width: 600px; height: 450px; object-fit:cover;">
+        </div>
+    </div>
+    <!-- FULLSCREEN -->
+    <button id="fs-btn" title="Pantalla completa">
+        <svg id="icon-enter" viewBox="0 0 24 24">
+            <polyline points="15 3 21 3 21 9" />
+            <polyline points="9 21 3 21 3 15" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+            <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+        <svg id="icon-exit" viewBox="0 0 24 24" style="display:none">
+            <polyline points="4 14 10 14 10 20" />
+            <polyline points="20 10 14 10 14 4" />
+            <line x1="10" y1="14" x2="3" y2="21" />
+            <line x1="21" y1="3" x2="14" y2="10" />
+        </svg>
+    </button>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const total = slides.length;
+        let current = 0;
+
+        function goTo(n) {
+            if (n < 0 || n >= total) return;
+            slides[current].classList.remove('active');
+            slides[current].classList.add('exit');
+            const prev = current;
+            setTimeout(() => slides[prev].classList.remove('exit'), 700);
+            current = n;
+            slides[current].classList.add('active');
+            const pct = ((current + 1) / total * 100) + '%';
+            document.getElementById('progress-line').style.width = pct;
+            document.getElementById('slide-counter').textContent =
+                String(current + 1).padStart(2, '0') + ' / ' + String(total).padStart(2, '0');
+        }
+
+        document.addEventListener('keydown', e => {
+            if (['ArrowRight', 'ArrowDown', ' '].includes(e.key)) { e.preventDefault(); goTo(current + 1); }
+            if (['ArrowLeft', 'ArrowUp'].includes(e.key)) { e.preventDefault(); goTo(current - 1); }
+            if (e.key === 'f' || e.key === 'F') toggleFS();
+        });
+
+        let tx = 0;
+        document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+        document.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - tx;
+            if (Math.abs(dx) > 50) goTo(current + (dx < 0 ? 1 : -1));
+        }, { passive: true });
+
+        document.getElementById('nav-prev').addEventListener('click', () => goTo(current - 1));
+        document.getElementById('nav-next').addEventListener('click', () => goTo(current + 1));
+
+        document.getElementById('progress-line').style.width = (1 / total * 100) + '%';
+
+        /* FULLSCREEN */
+        function toggleFS() {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                const el = document.documentElement;
+                if (el.requestFullscreen) el.requestFullscreen();
+                else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+            } else {
+                if (document.exitFullscreen) document.exitFullscreen();
+                else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+        }
+        document.getElementById('fs-btn').addEventListener('click', toggleFS);
+        function onFSChange() {
+            const isFS = !!(document.fullscreenElement || document.webkitFullscreenElement);
+            document.getElementById('icon-enter').style.display = isFS ? 'none' : 'block';
+            document.getElementById('icon-exit').style.display = isFS ? 'block' : 'none';
+            document.getElementById('fs-btn').title = isFS ? 'Salir de pantalla completa' : 'Pantalla completa';
+        }
+        document.addEventListener('fullscreenchange', onFSChange);
+        document.addEventListener('webkitfullscreenchange', onFSChange);
+    </script>
+</body>
+
+</html>
